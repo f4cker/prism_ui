@@ -33,4 +33,29 @@ void main() {
     expect(decoration.focusedBorder, filled.focusedBorder);
     expect(decoration.enabledBorder, filled.enabledBorder);
   });
+
+  test('a collapsed field with a visible border keeps the state borders', () {
+    const visible = AppInputBorder();
+    final plain = const InputDecoration.collapsed(
+      hintText: '',
+      border: visible,
+    ).applyDefaults(const InputDecorationThemeData());
+
+    for (final border in [
+      plain.enabledBorder,
+      plain.disabledBorder,
+      plain.focusedBorder,
+      plain.errorBorder,
+      plain.focusedErrorBorder,
+    ]) {
+      expect(border, isNull);
+    }
+    expect(plain.border, visible);
+
+    final themed = const InputDecoration.collapsed(
+      hintText: '',
+      border: visible,
+    ).applyDefaults(filled);
+    expect(themed.focusedBorder, filled.focusedBorder);
+  });
 }

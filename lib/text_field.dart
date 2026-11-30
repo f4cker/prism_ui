@@ -70,6 +70,8 @@ class InputDecoration {
     this.enabled = true,
   });
 
+  /// A field the size of its text. Without a visible [border] it draws no
+  /// state border either: its owner draws focus and error around it.
   const InputDecoration.collapsed({
     required this.hintText,
     this.hint,
@@ -228,8 +230,12 @@ class InputDecoration {
   }
 
   InputDecoration applyDefaults(InputDecorationThemeData theme) {
-    // A collapsed field sits in a box of its owner's, which draws its states.
-    final own = isCollapsed == true ? border ?? const NoInputBorder() : null;
+    // A collapsed field with no line of its own sits in its owner's box,
+    // which draws its states; a visible border keeps the automatic ones.
+    final bare = border == null || border!.borderSide == BorderSide.none;
+    final own = isCollapsed == true && bare
+        ? border ?? const NoInputBorder()
+        : null;
     return copyWith(
       contentPadding: contentPadding ?? theme.contentPadding,
       isDense: isDense ?? theme.isDense,
