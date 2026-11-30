@@ -228,6 +228,8 @@ class InputDecoration {
   }
 
   InputDecoration applyDefaults(InputDecorationThemeData theme) {
+    // A collapsed field sits in a box of its owner's, which draws its states.
+    final own = isCollapsed == true ? border ?? const NoInputBorder() : null;
     return copyWith(
       contentPadding: contentPadding ?? theme.contentPadding,
       isDense: isDense ?? theme.isDense,
@@ -236,11 +238,11 @@ class InputDecoration {
       fillColor: fillColor ?? theme.fillColor,
       hoverColor: hoverColor ?? theme.hoverColor,
       border: border ?? theme.border,
-      enabledBorder: enabledBorder ?? theme.enabledBorder,
-      disabledBorder: disabledBorder ?? theme.disabledBorder,
-      focusedBorder: focusedBorder ?? theme.focusedBorder,
-      errorBorder: errorBorder ?? theme.errorBorder,
-      focusedErrorBorder: focusedErrorBorder ?? theme.focusedErrorBorder,
+      enabledBorder: enabledBorder ?? own ?? theme.enabledBorder,
+      disabledBorder: disabledBorder ?? own ?? theme.disabledBorder,
+      focusedBorder: focusedBorder ?? own ?? theme.focusedBorder,
+      errorBorder: errorBorder ?? own ?? theme.errorBorder,
+      focusedErrorBorder: focusedErrorBorder ?? own ?? theme.focusedErrorBorder,
     );
   }
 }
