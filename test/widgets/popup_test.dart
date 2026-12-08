@@ -1,4 +1,5 @@
 import 'dart:typed_data';
+import 'dart:ui' show CheckedState;
 
 import 'package:prism_ui/icons/icons.dart';
 import 'package:flutter/gestures.dart' show PointerDeviceKind, kPressTimeout;
@@ -470,6 +471,30 @@ void main() {
       findsOneWidget,
     );
     expect(find.byGlyph(Glyphs.check), findsOneWidget);
+  });
+
+  testWidgets('an exclusive item reads as one of a radio group', (
+    tester,
+  ) async {
+    final semantics = tester.ensureSemantics();
+    final open = await pumpMenu(tester, [
+      PopupMenuItem(
+        label: 'on',
+        checked: true,
+        exclusive: true,
+        onPressed: () {},
+      ),
+      const PopupMenuItem(label: 'plain', checked: false),
+    ]);
+    open();
+    await tester.pumpAndSettle();
+
+    final on = tester.getSemantics(find.text('on')).getSemanticsData();
+    expect(on.flagsCollection.isInMutuallyExclusiveGroup, isTrue);
+    expect(on.flagsCollection.isChecked, CheckedState.isTrue);
+    final plain = tester.getSemantics(find.text('plain')).getSemanticsData();
+    expect(plain.flagsCollection.isInMutuallyExclusiveGroup, isFalse);
+    semantics.dispose();
   });
 
   testWidgets(

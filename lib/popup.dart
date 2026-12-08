@@ -1902,9 +1902,13 @@ class PopupMenuItem {
     this.labelTrailing,
     this.labelEmphasized = false,
     this.subtitleMaxLines = 2,
+    this.exclusive = false,
   });
 
   final String label;
+
+  /// One of a group where only one is chosen, read out as a radio button.
+  final bool exclusive;
 
   /// Follows [label] on its line in the secondary color, such as a count.
   final String? detail;
@@ -2595,6 +2599,7 @@ class _PopupMenuState extends State<PopupMenu>
         button: true,
         enabled: enabled,
         checked: item.checked == null ? null : _isChecked(item),
+        inMutuallyExclusiveGroup: item.exclusive ? true : null,
         child: child,
       ),
     );
